@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Ferris Wheel</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: grid;
+      place-items: center;
+      background: black;
+      font-family: sans-serif;
+    }
+
+    .wheel {
+      width: 700px;
+      height: 700px;
+      border: 12px solid white;
+      border-radius: 50%;
+      position: relative;
+      animation: spin 9s linear infinite;
+    }
+
+    .cabin-holder {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+    }
+
+    .spoke {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: gray;
+      transform-origin: left center;
+    }
+
+    .cabin {
+      width: 90px;
+      height: 90px;
+      border: 3px solid black;
+      position: absolute;
+      transform-origin: top center;
+      animation: swing 2.5s ease-in-out infinite alternate;
+    }
+
+    .cabin-holder:nth-child(1) { transform: rotate(2deg); }
+    .cabin-holder:nth-child(2) { transform: rotate(48deg); }
+    .cabin-holder:nth-child(3) { transform: rotate(92deg); }
+    .cabin-holder:nth-child(4) { transform: rotate(137deg); }
+    .cabin-holder:nth-child(5) { transform: rotate(182deg); }
+    .cabin-holder:nth-child(6) { transform: rotate(228deg); }
+    .cabin-holder:nth-child(7) { transform: rotate(271deg); }
+    .cabin-holder:nth-child(8) { transform: rotate(317deg); }
+
+    .cabin-holder:nth-child(1) .spoke { width: 298px; }
+    .cabin-holder:nth-child(2) .spoke { width: 302px; }
+    .cabin-holder:nth-child(3) .spoke { width: 300px; }
+    .cabin-holder:nth-child(4) .spoke { width: 299px; }
+    .cabin-holder:nth-child(5) .spoke { width: 301px; }
+    .cabin-holder:nth-child(6) .spoke { width: 300px; }
+    .cabin-holder:nth-child(7) .spoke { width: 303px; }
+    .cabin-holder:nth-child(8) .spoke { width: 297px; }
+
+    .cabin-holder:nth-child(1) .cabin { background: #ff6347; left: 298px; }
+    .cabin-holder:nth-child(2) .cabin { background: #ffd700; left: 302px; }
+    .cabin-holder:nth-child(3) .cabin { background: #32cd32; left: 300px; }
+    .cabin-holder:nth-child(4) .cabin { background: #1e90ff; left: 299px; }
+    .cabin-holder:nth-child(5) .cabin { background: #ee82ee; left: 301px; }
+    .cabin-holder:nth-child(6) .cabin { background: #ffa500; left: 300px; }
+    .cabin-holder:nth-child(7) .cabin { background: #00ffff; left: 303px; }
+    .cabin-holder:nth-child(8) .cabin { background: #ff1493; left: 297px; }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes swing {
+      0% { transform: rotate(12deg); }
+      50% { transform: rotate(-18deg); }
+      100% { transform: rotate(15deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wheel">
+    <div class="cabin-holder"><div class="spoke"></div><div class="cabin"></div></div>
+    <div class="cabin-holder"><div class="spoke"></div><div class="cabin"></div></div>
+    <div class="cabin-holder"><div class="spoke"></div><div class="cabin"></div></div>
+    <div class="cabin-holder"><div class="spoke"></div><div class="cabin"></div></div>
+    <div class="cabin-holder"><div class="spoke"></div><div class="cabin"></div></div>
+    <div class="cabin-holder"><div class="spoke"></div><div class="cabin"></div></div>
+    <div class="cabin-holder"><div class="spoke"></div><div class="cabin"></div></div>
+    <div class="cabin-holder"><div class="spoke"></div><div class="cabin"></div></div>
+  </div>
+</body>
+</html>
